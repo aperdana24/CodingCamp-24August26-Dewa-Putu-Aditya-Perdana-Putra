@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <!-- Dismissible error banner -->
+    <div id="error-banner" class="error-banner hidden" role="alert" aria-live="polite" aria-atomic="true">
+      <span id="error-banner-msg"></span>
+      <button id="error-banner-close" aria-label="Dismiss">×</button>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+      <span class="app-title">Todo Life Dashboard</span>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
+    </header>
+
+    <main class="dashboard">
+
+      <!-- Greeting Panel -->
+      <section id="greeting-panel" aria-labelledby="greeting-heading">
+        <h2 id="greeting-heading">Greeting</h2>
+        <p id="greeting-text"></p>
+        <p id="greeting-time" aria-label="Current time"></p>
+        <p id="greeting-date" aria-label="Current date"></p>
+        <div class="greeting-name-row" id="greeting-name-row">
+          <span id="greeting-name-display" class="greeting-name-display"></span>
+          <button id="greeting-name-edit-btn" type="button" class="greeting-name-btn" aria-label="Set your name">✏️</button>
+        </div>
+        <div class="greeting-name-edit hidden" id="greeting-name-edit">
+          <input id="greeting-name-input" type="text" placeholder="Enter your name…" maxlength="50" aria-label="Your name" />
+          <button id="greeting-name-save-btn" type="button" class="greeting-name-btn" aria-label="Save name">Save</button>
+          <button id="greeting-name-cancel-btn" type="button" class="greeting-name-btn" aria-label="Cancel">Cancel</button>
+        </div>
+      </section>
+
+      <!-- Focus Timer -->
+      <section id="timer-panel" aria-labelledby="timer-heading">
+        <h2 id="timer-heading">Focus Timer</h2>
+        <div id="timer-display" aria-label="Timer countdown" aria-live="off">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start" type="button" aria-label="Start focus timer">Start</button>
+          <button id="timer-stop" type="button" disabled aria-label="Stop focus timer">Stop</button>
+          <button id="timer-reset" type="button" aria-label="Reset focus timer">Reset</button>
+        </div>
+        <p id="timer-message" class="hidden" aria-live="polite"></p>
+      </section>
+
+      <!-- To-Do List -->
+      <section id="todo-panel" aria-labelledby="todo-heading">
+        <h2 id="todo-heading">To-Do List</h2>
+        <div class="todo-add-row">
+          <label for="todo-input" class="visually-hidden">New task</label>
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="Add a new task…"
+            aria-label="New task"
+            aria-describedby="todo-input-error"
+          />
+          <button id="todo-add-btn" type="button" aria-label="Add new task">Add</button>
+        </div>
+        <p id="todo-input-error" class="input-error hidden" aria-live="polite"></p>
+        <div class="todo-sort-row" id="todo-sort-row">
+          <label for="todo-sort-select" class="todo-sort-label">Sort:</label>
+          <select id="todo-sort-select" aria-label="Sort tasks">
+            <option value="date">Date added</option>
+            <option value="alpha">A → Z</option>
+            <option value="completed">Completed last</option>
+          </select>
+        </div>
+        <ul id="todo-list" role="list" aria-label="Task list"></ul>
+        <p id="todo-empty" class="empty-state">No tasks yet. Add one above!</p>
+      </section>
+
+      <!-- Quick Links -->
+      <section id="ql-panel-section" aria-labelledby="ql-heading">
+        <h2 id="ql-heading">Quick Links</h2>
+        <div class="ql-add-form">
+          <div class="ql-field-row">
+            <label for="ql-label-input">Label</label>
+            <input
+              id="ql-label-input"
+              type="text"
+              placeholder="e.g. GitHub"
+              aria-describedby="ql-label-error"
+            />
+            <span id="ql-label-error" class="input-error hidden" aria-live="polite"></span>
+          </div>
+          <div class="ql-field-row">
+            <label for="ql-url-input">URL</label>
+            <input
+              id="ql-url-input"
+              type="text"
+              placeholder="https://example.com"
+              aria-describedby="ql-url-error"
+            />
+            <span id="ql-url-error" class="input-error hidden" aria-live="polite"></span>
+          </div>
+          <button id="ql-add-btn" type="button" aria-label="Add quick link">Add Link</button>
+        </div>
+        <div id="ql-panel" aria-label="Quick links"></div>
+      </section>
+
+    </main>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
